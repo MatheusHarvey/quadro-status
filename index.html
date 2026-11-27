@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iceberg dos tratores</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, exibido numa TV em retrato durante reunião: leitura a 3 m
+   IDEA iceberg: inspeção final é a ponta visível, retrabalho fica por baixo d'água
+   PICTURE iceberg em 6 camadas, cada trator na sua camada com a fita de testes da planilha
+   COLOUR céu noturno + mar profundo fixos, gelo branco, tratores vermelho/amarelo, laranja de prioridade
+   TYPE Barlow Condensed 800 + Barlow
+   LAYOUT quadro 9:16 na altura toda: cabeçalho, iceberg (rótulos à esquerda), rodapé com legenda */
+:root{color-scheme:dark;--sky1:#0b1a29;--sky2:#1a4462;--sea1:#0a5b7c;--sea2:#06304d;--sea3:#03131f;--ink:#f3f8fb;--mute:#9fc0d3;--red:#d9282e;--redD:#99181d;--yel:#f3c22c;--yelD:#b38a10;--pri:#ff5a1f;--go:#3ddc84;--ok:#79cc4a;--nok:#e5322d;--ong:#ffd400;--wl:23.7%}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--sea3);color:var(--ink);font:500 16px/1.3 Barlow,system-ui,sans-serif;overflow:hidden;display:flex;justify-content:center}
+.tv{height:100%;width:min(100vw,56.25vh);container-type:size;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--sky1)}
+header{padding:1.1cqh 2.4cqh .6cqh;display:grid;gap:.5cqh}
+h1{font:800 3.3cqh/1 "Barlow Condensed",sans-serif;margin:0;letter-spacing:-.01em}
+.sub{font-size:1.4cqh;color:var(--mute);margin-top:.3cqh}
+.kpis{display:flex;flex-wrap:wrap;gap:.4cqh 1.6cqh;align-items:baseline}
+.when{margin-left:auto;font-size:1.2cqh;color:var(--mute);align-self:center}
+.kpi{display:flex;align-items:baseline;gap:.5cqh}
+.kpi b{font:800 2.6cqh/1 "Barlow Condensed",sans-serif}
+.kpi span{font-size:1.35cqh;color:var(--mute)}
+.kpi.r b{color:#ff6b6f}.kpi.y b{color:var(--yel)}.kpi.p b{color:var(--pri)}.kpi.b b{color:#ff8a8d}
+.stage{position:relative;display:grid;background:linear-gradient(var(--sky1) 0%,var(--sky2) var(--wl),var(--sea1) var(--wl),var(--sea2) 70%,var(--sea3) 100%)}
+.wl{position:absolute;left:0;right:0;top:var(--wl);height:1.4cqh;transform:translateY(-50%);pointer-events:none}
+.row{display:grid;grid-template-columns:25% minmax(0,1fr);position:relative}
+.lab{overflow:hidden;padding:0 .6cqh 0 2.4cqh;display:flex;flex-direction:column;justify-content:center;gap:.3cqh;border-bottom:.15cqh solid #ffffff14}
+.lv{font:700 1.2cqh/1 Barlow,sans-serif;color:var(--mute)}
+.nm{font:800 1.6cqh/1 "Barlow Condensed",sans-serif}
+.subs{font-size:1.2cqh;color:var(--mute);line-height:1.25}
+.tag{align-self:flex-start;font:700 1.15cqh/1 Barlow,sans-serif;padding:.45cqh .7cqh;border-radius:.6cqh;background:#ffffff1c;color:var(--ink);white-space:nowrap}
+.tag.cap{background:var(--pri);color:#fff}
+.slot{position:relative}
+.ice{position:absolute;inset:.18cqh 0}
+.row.up .ice{background:linear-gradient(100deg,#ffffff 0%,#e4f0f5 55%,#b6d0dc 100%)}
+.row.dn .ice{background:linear-gradient(100deg,#a9e3f2b0 0%,#6fbfd98a 60%,#3f8fb070 100%)}
+.trs{position:relative;height:100%;display:flex;flex-wrap:wrap;align-items:center;align-content:center;justify-content:center;gap:.4cqh .8cqh;padding:.35cqh 0}
+.empty{font:600 1.3cqh/1 Barlow,sans-serif;color:#5f7f92}
+.t{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.7cqh;width:20.4cqh;padding:.4cqh .7cqh;border-radius:.8cqh;background:#0b1a29e8;box-shadow:0 .3cqh .8cqh #00000040}
+.t.pri{box-shadow:0 0 0 .25cqh var(--pri),0 .3cqh .8cqh #00000040}
+.t svg{width:3.9cqh;height:auto;display:block;overflow:visible}
+.tx{display:grid;gap:.25cqh}
+.hd{display:flex;align-items:center;gap:.6cqh;flex-wrap:wrap}
+.hd b{font:800 2.1cqh/1 "Barlow Condensed",sans-serif}
+.st{font:700 1.15cqh/1.15 Barlow,sans-serif;color:#fff}
+.st.go::before{content:"";display:inline-block;width:.85cqh;height:.85cqh;border-radius:50%;background:var(--go);margin-right:.4cqh;vertical-align:.05cqh}
+.st.wait{color:#cfe6f1}
+.st.blk{color:#ff8a8d}
+.st.ok{color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:.3cqh}
+.ch{font:700 1.02cqh/1 Barlow,sans-serif;padding:.28cqh .38cqh;border-radius:.35cqh;background:var(--nok);color:#fff;white-space:nowrap}
+.ch.na{background:#ffffff2a;color:#dfeef5}
+.ch.lbl{background:none;color:var(--mute);padding-left:0}
+.badge{font:700 1cqh/1 Barlow,sans-serif;padding:.25cqh .45cqh;border-radius:.35cqh;background:#2e6f8e;color:#fff;white-space:nowrap}
+.badge.y{background:#6b5410}
+.t.aguardando{background:#0b1a29b8;border:.15cqh dashed #ffffffa0}
+.t.aguardando svg,.t.bloqueado svg{opacity:.5}
+.t.bloqueado{border:.15cqh solid #ff6b6f}
+.bang{position:absolute;top:-1cqh;left:-1cqh;width:2.6cqh;height:2.6cqh;border-radius:50%;background:var(--pri);color:#fff;border:.28cqh solid #fff;display:grid;place-items:center;font:800 1.9cqh/1 "Barlow Condensed",sans-serif;animation:pulse 1.8s ease-out infinite}
+.lock{position:absolute;top:-1cqh;left:-1cqh;width:2.4cqh;height:2.4cqh;border-radius:50%;background:#5a0d10;border:.25cqh solid #ff6b6f;display:grid;place-items:center}
+.lock svg{width:1.3cqh}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #ff5a1fb0}100%{box-shadow:0 0 0 1.4cqh #ff5a1f00}}
+@media (prefers-reduced-motion:reduce){.bang{animation:none}}
+.expl{font-size:1.2cqh;color:var(--ink)}
+footer{position:relative;padding:.9cqh 7.4cqh 1.1cqh 9.4cqh;background:var(--sea3);display:grid;gap:.5cqh;border-top:.15cqh solid #ffffff1a}
+.key{display:flex;align-items:flex-end;gap:1.4cqh}
+.key h2{font:800 1.7cqh/1.1 "Barlow Condensed",sans-serif;margin:0;flex:none;width:9cqh}
+.kstrip{display:flex;gap:.7cqh;flex-wrap:wrap}
+.kg{display:grid;gap:.3cqh;justify-items:start}
+.kg span{font-size:1.05cqh;color:var(--mute);white-space:nowrap}
+.kg .row2{display:flex;gap:.15cqh}
+.kg .pp{width:.9cqh;height:1.5cqh}
+.kg small{font:700 1cqh/1.1 Barlow,sans-serif;color:var(--ink);display:block;max-width:12cqh}
+.leg{display:flex;flex-wrap:wrap;gap:.5cqh 1.2cqh;font-size:1.15cqh;color:var(--mute)}
+.leg span{display:inline-flex;align-items:center;gap:.5cqh;white-space:nowrap}
+.sw{width:1.3cqh;height:1.3cqh;border-radius:.3cqh;display:inline-block}
+.mini{width:1.8cqh;height:1.8cqh;border-radius:50%;background:var(--pri);color:#fff;font:800 1.2cqh/1.6cqh "Barlow Condensed";text-align:center;border:.18cqh solid #fff}
+.top{display:flex;align-items:center;justify-content:space-between;gap:1cqh}
+.mode{font:700 1.3cqh/1 Barlow,sans-serif;color:var(--mute);margin-top:.4cqh}
+.mode b{color:var(--ink)}
+#go{font:800 1.7cqh/1 "Barlow Condensed",sans-serif;color:#0b1a29;background:var(--ong);border:0;border-radius:.8cqh;padding:1cqh 1.5cqh;cursor:pointer;white-space:nowrap;box-shadow:0 .3cqh 0 #a88a00;min-height:44px}
+#go:hover{filter:brightness(1.08)}
+#go:focus-visible{outline:.3cqh solid #fff;outline-offset:.3cqh}
+#go:disabled{opacity:.6;cursor:default}
+#go.back{background:#ffffff22;color:#fff;box-shadow:none}
+.st.sleep{color:#cbbcff}
+.st.sleep::before{content:"";display:inline-block;width:.95cqh;height:.95cqh;border-radius:50%;box-shadow:inset -.28cqh -.05cqh 0 0 #cbbcff;margin-right:.4cqh;vertical-align:.02cqh;transform:rotate(-20deg)}
+.t.dorme{border:.15cqh solid #8f7cf0}
+.badge.nx{background:var(--ong);color:#0b1a29}
+.badge.dn{background:#4a3b2c;color:#f0dcc4}
+.badge.mv{background:#fff;color:#0b1a29}
+.t.fly{z-index:5}
+.moon{width:1.3cqh;height:1.3cqh;border-radius:50%;box-shadow:inset -.35cqh -.05cqh 0 0 #cbbcff;display:inline-block;transform:rotate(-20deg)}
+.tv{position:relative}
+.boneco{position:absolute;z-index:30;width:2.3cqh;height:4.6cqh;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 .3cqh .3cqh #0008)}
+.boneco svg{width:100%;height:100%;display:block;overflow:visible;pointer-events:none}
+.boneco.arrastando{cursor:grabbing;transform:scale(1.15);filter:drop-shadow(0 .8cqh .6cqh #000a)}
+.row.sky .lab{border-bottom:.15cqh dashed #ffffff30}
+.t.fim{border:.15cqh solid var(--ok)}
+.tlw{display:flex;align-items:center;gap:1cqh;flex-wrap:wrap}
+.tlBtn{font:600 1.15cqh/1 Barlow,sans-serif;color:var(--mute);background:none;border:.12cqh solid #ffffff30;border-radius:2cqh;padding:.6cqh 1.1cqh;cursor:pointer;min-height:32px}
+.tlBtn:hover,.tlBtn:focus-visible{color:#fff;border-color:#ffffff80;outline:none}
+.tl{position:absolute;left:9.4cqh;bottom:calc(100% + .6cqh);z-index:25;display:flex;align-items:center;gap:.5cqh;flex-wrap:wrap;padding:.7cqh;border-radius:.9cqh;background:#03131ff0;border:.12cqh solid #ffffff26;box-shadow:0 .6cqh 1.6cqh #0009}
+.tl[hidden]{display:none}
+.tl button{display:grid;justify-items:start;gap:.15cqh;font:inherit;color:var(--ink);background:#ffffff12;border:.12cqh solid #ffffff26;border-radius:.6cqh;padding:.45cqh .9cqh;cursor:pointer;min-height:32px}
+.tl button b{font:800 1.5cqh/1 "Barlow Condensed",sans-serif}
+.tl button span{font-size:1cqh;color:var(--mute)}
+.tl button.on{background:#fff;color:#0b1a29;border-color:#fff}
+.tl button.on span{color:#3b5566}
+.tl button.pb{border-style:dashed;border-color:var(--ong)}
+.tl button.pb.on{background:var(--ong);border-color:var(--ong)}
+.tlsep{color:#ffffff50;font-size:1.4cqh}
+.tv.planoB .mode b{color:var(--ong)}
+.upd{color:var(--ink);font-weight:600}
+.st.cand{color:var(--ong)}
+.t.candidata{border:.18cqh dashed var(--ong);background:#0b1a29d0}
+.ou{font:800 2cqh/1 "Barlow Condensed",sans-serif;color:#0b1a29;background:var(--ong);border-radius:50%;width:4cqh;height:4cqh;display:grid;place-items:center;flex:none;box-shadow:0 0 0 .3cqh #0b1a29}
+.trs:has(.ou){flex-wrap:nowrap;gap:.4cqh}
+.trs:has(.ou) .t{width:19cqh}
+.defbtn{font:inherit;color:#fff;background:#ffffff1f;border:.12cqh solid #ffffff66;border-radius:.4cqh;padding:.1cqh .5cqh;cursor:pointer;text-decoration:underline;text-underline-offset:.2cqh}
+.defbtn:hover,.defbtn:focus-visible{background:#ffffff38;outline:none}
+.pop{position:absolute;inset:0;z-index:40;display:grid;place-items:center;padding:3cqh;background:#03131f8c;-webkit-backdrop-filter:blur(.5cqh);backdrop-filter:blur(.5cqh);animation:popIn .25s ease-out}
+.pop[hidden]{display:none}
+.popBox{width:100%;max-width:50cqh;max-height:94cqh;overflow:auto;background:#0b1a29d9;border:.15cqh solid #ffffff40;border-radius:1.2cqh;padding:2cqh 2.2cqh;box-shadow:0 1.5cqh 4cqh #000a}
+.popHd{display:flex;align-items:flex-start;justify-content:space-between;gap:1.5cqh;margin-bottom:1.2cqh}
+.popHd h3{margin:0;font:800 2.6cqh/1.05 "Barlow Condensed",sans-serif}
+.popHd h3 small{display:block;font:600 1.3cqh/1.3 Barlow,sans-serif;color:var(--mute);margin-top:.4cqh}
+.popX{font:700 1.4cqh/1 Barlow,sans-serif;color:#fff;background:#ffffff1f;border:.12cqh solid #ffffff50;border-radius:.6cqh;padding:.8cqh 1.1cqh;cursor:pointer;min-height:36px}
+.popX:hover,.popX:focus-visible{background:#ffffff3a;outline:none}
+.popBox ol{margin:0;padding:0;list-style:none;counter-reset:d;display:grid;gap:.55cqh}
+.popBox li{display:grid;grid-template-columns:2.6cqh minmax(0,1fr);gap:.8cqh;align-items:baseline;font-size:1.5cqh;line-height:1.3;padding-bottom:.55cqh;border-bottom:.1cqh solid #ffffff1a}
+.popBox li:last-child{border-bottom:0;padding-bottom:0}
+.popBox li::before{content:attr(data-n);font:800 1.5cqh/1 "Barlow Condensed",sans-serif;color:#0b1a29;background:var(--ok);border-radius:.4cqh;text-align:center;padding:.25cqh 0}
+@keyframes popIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}}
+.row.sky .nm{font-size:1.55cqh;white-space:nowrap}
+.row.dense .trs{gap:.35cqh .5cqh;padding:.25cqh 0}
+.row.dense .t{width:13.6cqh;grid-template-columns:minmax(0,1fr);padding:.35cqh .5cqh}
+.row.dense .t > svg{position:absolute;top:.5cqh;right:.5cqh;width:2.9cqh}
+.row.dense .hd{padding-right:3.2cqh}
+.row.dense .hd b{font-size:1.9cqh}
+.t{cursor:zoom-in}
+.popBox .t{width:100%;cursor:default;transform:none;box-shadow:none;background:#0b1a29}
+.popBox .t svg{width:9cqh}
+.popBox .hd b{font-size:3.4cqh}
+.popBox .st{font-size:1.7cqh}
+.popBox .ch{font-size:1.5cqh;padding:.4cqh .6cqh}
+.popBox .badge{font-size:1.4cqh;padding:.35cqh .6cqh}
+.popBox .tx{gap:.7cqh}
+.popBox .bang,.popBox .lock{display:none}
+.row.dense .ch{font-size:.95cqh;padding:.22cqh .3cqh}
+.popBox li.extra{color:#ffd2b3}
+.popBox li.extra::before{background:#ff8a3d}
+.popBox li.lev{display:block;font-style:italic;color:var(--mute);border:0}
+.popBox li.lev::before{display:none}
+.popSec{margin:1.4cqh 0 .8cqh;font:700 1.3cqh/1 Barlow,sans-serif;color:var(--mute)}
+#popCard .t{cursor:default}
+.row.dense .lock{left:auto;right:-1cqh;top:-1cqh}
+</style>
+</head>
+<body>
+<div class="tv">
+  <header>
+    <div class="top">
+      <div>
+        <h1>Tratores no fluxo</h1>
+        <div class="mode" id="mode"></div>
+      </div>
+      <button id="go" type="button"></button>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </header>
+  <main class="stage" id="stage"></main>
+  <footer>
+    <div class="tlw">
+      <button type="button" id="tlBtn" class="tlBtn" aria-expanded="false">Linha do tempo ▸</button>
+      <div class="tl" id="tl" hidden></div>
+    </div>
+    <div class="leg">
+      <span><i class="ch">Farol</i>NOK</span>
+      <span><i class="sw" style="background:var(--go);border-radius:50%"></i>andamento</span>
+      <span><i class="sw" style="border:.15cqh dashed #fff"></i>aguardando</span>
+      <span><i class="moon"></i>dorme</span>
+      <span><i class="mini">!</i>prioridade</span>
+      <span class="upd" id="upd"></span>
+    </div>
+  </footer>
+  <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popT">
+    <div class="popBox">
+      <div class="popHd"><h3 id="popT"></h3><button type="button" class="popX" id="popX">Fechar ✕</button></div>
+      <div id="popCard"></div>
+      <h4 class="popSec">Defeitos</h4>
+      <ol id="popL"></ol>
+    </div>
+  </div>
+  <div class="boneco" id="bon-verde" title="Arraste">
+    <svg viewBox="0 0 40 80" aria-hidden="true">
+      <g stroke-linecap="round" fill="none">
+        <g stroke="#0b1a29" stroke-width="6"><circle cx="20" cy="13" r="7"/><path d="M20 20V48M20 27L8 41M20 27L32 41M20 48L10 73M20 48L30 73"/></g>
+        <g stroke="#fff" stroke-width="3"><circle cx="20" cy="13" r="7" fill="#0b1a29"/><path d="M20 20V48M20 27L8 41M20 27L32 41M20 48L10 73M20 48L30 73"/></g>
+      </g>
+      <path d="M12 11Q12 3 20 3Q28 3 28 11Z" fill="#2fbf4a" stroke="#0b1a29" stroke-width="1.2"/>
+      <path d="M26 9.5H36Q37 11.5 35 12H26Z" fill="#1f8f35" stroke="#0b1a29" stroke-width="1.2"/>
+    </svg>
+  </div>
+  <div class="boneco" id="bon-vermelho" title="Arraste">
+    <svg viewBox="0 0 40 80" aria-hidden="true">
+      <g stroke-linecap="round" fill="none">
+        <g stroke="#0b1a29" stroke-width="6"><circle cx="20" cy="13" r="7"/><path d="M20 20V48M20 27L8 41M20 27L32 41M20 48L10 73M20 48L30 73"/></g>
+        <g stroke="#fff" stroke-width="3"><circle cx="20" cy="13" r="7" fill="#0b1a29"/><path d="M20 20V48M20 27L8 41M20 27L32 41M20 48L10 73M20 48L30 73"/></g>
+      </g>
+      <path d="M11 12Q11 1 20 1Q29 1 29 12" fill="none" stroke="#0b1a29" stroke-width="4.5"/>
+      <path d="M11 12Q11 1 20 1Q29 1 29 12" fill="none" stroke="#e0262b" stroke-width="2.6"/>
+      <rect x="7.5" y="8" width="6" height="10" rx="3" fill="#e0262b" stroke="#0b1a29" stroke-width="1.2"/>
+      <rect x="26.5" y="8" width="6" height="10" rx="3" fill="#e0262b" stroke="#0b1a29" stroke-width="1.2"/>
+    </svg>
+  </div>
+  <div class="boneco" id="bon-auditor" title="Auditor · arraste">
+    <svg viewBox="0 0 40 80" aria-hidden="true">
+      <g stroke-linecap="round" fill="none">
+        <g stroke="#0b1a29" stroke-width="6"><circle cx="20" cy="13" r="7"/><path d="M20 20V48M20 27L8 41M20 27L32 41M20 48L10 73M20 48L30 73"/></g>
+        <g stroke="#fff" stroke-width="3"><circle cx="20" cy="13" r="7" fill="#0b1a29"/><path d="M20 20V48M20 27L8 41M20 27L32 41M20 48L10 73M20 48L30 73"/></g>
+      </g>
+      <path d="M13 22L27 22L29 48L11 48Z" fill="#fff" stroke="#0b1a29" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M17 22L20 27L23 22" fill="none" stroke="#0b1a29" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M20 27V46" stroke="#c9d6dd" stroke-width="1"/>
+      <circle cx="20" cy="32" r=".9" fill="#0b1a29"/><circle cx="20" cy="38" r=".9" fill="#0b1a29"/><circle cx="20" cy="44" r=".9" fill="#0b1a29"/>
+    </svg>
+  </div>
+  <div class="boneco" id="bon-eng" title="Eng. Manufatura · arraste">
+    <svg viewBox="0 0 40 80" aria-hidden="true">
+            <g stroke-linecap="round" fill="none">
+        <g stroke="#0b1a29" stroke-width="6"><path d="M20 20V48M20 48L10 73M20 48L30 73"/></g>
+        <g stroke="#0b1a29" stroke-width="8"><path d="M20 27L8 41M20 27L32 41"/></g>
+        <g stroke="#fff" stroke-width="3"><path d="M20 20V48M20 48L10 73M20 48L30 73"/></g>
+        <g stroke="#fff" stroke-width="4.6"><path d="M20 27L8 41M20 27L32 41"/></g>
+      </g>
+      <ellipse cx="14.2" cy="32.6" rx="3.6" ry="2.4" transform="rotate(-50 14.2 32.6)" fill="#fff" stroke="#0b1a29" stroke-width="1"/>
+      <ellipse cx="25.8" cy="32.6" rx="3.6" ry="2.4" transform="rotate(50 25.8 32.6)" fill="#fff" stroke="#0b1a29" stroke-width="1"/>
+      <circle cx="20" cy="14" r="6.6" fill="#0b1a29" stroke="#fff" stroke-width="2.6"/>
+      <g fill="#fff"><circle cx="20" cy="6.6" r="8.4"/><circle cx="13.8" cy="6.6" r="5.4"/><circle cx="26.2" cy="6.6" r="5.4"/><circle cx="16.6" cy="2.6" r="5.4"/><circle cx="23.4" cy="2.6" r="5.4"/></g>
+      <g fill="#24160f"><circle cx="20" cy="6.6" r="7.2"/><circle cx="13.8" cy="6.6" r="4.2"/><circle cx="26.2" cy="6.6" r="4.2"/><circle cx="16.6" cy="2.6" r="4.2"/><circle cx="23.4" cy="2.6" r="4.2"/></g>
+      <rect x="12" y="11.2" width="16" height="4.8" rx="2.2" fill="#46b6ff" stroke="#0b1a29" stroke-width="1.4"/>
+      <path d="M20 11.7V15.5" stroke="#0b1a29" stroke-width="1.2"/>
+      <rect x="27" y="35" width="10" height="13" rx="1" fill="#a8743f" stroke="#0b1a29" stroke-width="1.4"/>
+      <rect x="28.5" y="37.5" width="7" height="9" fill="#fff"/>
+      <rect x="30" y="34" width="4" height="2.4" rx=".6" fill="#c9d6dd" stroke="#0b1a29" stroke-width=".8"/>
+      <path d="M29.8 40H34.2M29.8 42.5H34.2M29.8 45H32.5" stroke="#46b6ff" stroke-width=".9"/>
+    </svg>
+  </div>
+</div>
+<script>
+{
+/* ===== EDITE AQUI =====================================================================
+   n: 2 últimos dígitos do monobloco · c: "r" Massey (vermelho) | "y" Valtra (amarelo) · lv: nível 1–6
+   st: "andamento" | "aguardando" | "bloqueado" | "" · p: prioridade · tag: selo curto
+   f: fita da planilha (aba Estágio), 12 letras na ordem das colunas C→N:
+      O = OK · N = NOK · G = ONGOING · - = não se aplica · _ = em branco            */
+/* data e hora da última atualização (aparece no rodapé) */
+const ULTIMA_ATUALIZACAO = "26/11/2026 · 18:40";
+/* defeitos encontrados na máquina 70 (abre no clique em "14 defeitos") */
+const DEFEITOS_70 = [
+  "Capô com abertura/gap na guarnição",
+  "Alavanca da VDA interfere com revestimento",
+  "Coluna central LD com abertura",
+  "Forro do teto desalinhado com colunas centrais e traseiras",
+  "Furação telemetria deslocada",
+  "Tampa do rádio com abertura/mal ajustada",
+  "Coluna LE com abertura (dianteira próx. porta)",
+  "Coluna central LE com abertura",
+  "Vedação da porta danificada (com silicone)",
+  "Infiltração janela traseira",
+  "Excesso de cola na fechadura",
+  "Paralama LD LE danificado próx. frame",
+  "Frame e paralama desalinhados",
+  "Porta interfere com filtro de ar"
+];
+/* defeitos em aberto da máquina 84 no início de 27/11: numeração igual à da 70; 15–18 são os 4 a mais (laranja) */
+const DEFEITOS_84 = [
+  {n:1,  t:"Capô com abertura (gap na guarnição)"},
+  {n:2,  t:"Alavanca da VDA interfere com revestimento"},
+  {n:3,  t:"Coluna central LD com abertura"},
+  {n:4,  t:"Forro do teto desalinhado com colunas centrais e traseiras"},
+  {n:5,  t:"Furação telemetria deslocada"},
+  {n:6,  t:"Tampa do rádio com abertura"},
+  {n:7,  t:"Coluna LE com abertura (dianteira próx. porta)"},
+  {n:8,  t:"Coluna central LE com abertura"},
+  {n:9,  t:"Vedação da porta danificada"},
+  {n:10, t:"Infiltração janela traseira"},
+  {n:11, t:"Excesso de cola na fechadura"},
+  {n:12, t:"Paralama LD/LE danificado próx. frame"},
+  {n:13, t:"Frame e paralama desalinhados"},
+  {n:14, t:"Porta interfere com filtro de ar"},
+  {n:15, t:"Complemento paralama LE/LD com abertura", extra:true},
+  {n:16, t:"Revestimento LD com cola", extra:true},
+  {n:17, t:"Lanterna traseira paralama mal ajustada (superior)", extra:true},
+  {n:18, t:"Vazamento mangueira ar condicionado", extra:true}
+];
+/* Estado-base: fim do dia 24/11 (realizado) */
+const TRATORES = [
+  {n:"70", c:"r", lv:6, st:"andamento",  p:true, f:"OOOOOOOOOOOG"},
+  {n:"84", c:"r", lv:6, st:"dorme",      p:true, f:"OOOOOOOOOOOG"},
+  {n:"63", c:"r", lv:4, st:"aguardando",         f:"OOONOOOOONNNN"},
+  {n:"51", c:"r", lv:4, st:"aguardando",         f:"OOONNNNOONNNN"},
+  {n:"73", c:"r", lv:3, st:"dorme",              f:"OOONNOOGGNNN"},
+  {n:"74", c:"r", lv:2, st:"", foco:"2º foco",   f:"OOOOOONONNNN"},
+  {n:"72", c:"r", lv:2, st:"", foco:"2º foco",   f:"OOOONONNNNNN"},
+  {n:"50", c:"r", lv:2, st:"",                   f:"OOONNOONNNNN"},
+  {n:"69", c:"r", lv:2, st:"",                   f:"OOONNOONNNNN"},
+  {n:"71", c:"r", lv:2, st:"",                   f:"OOONNOONNNNN"},
+  {n:"79", c:"r", lv:2, st:"", doa:true,         f:"OOONNONNNNNN"},
+  {n:"77", c:"r", lv:2, st:"bloqueado", doa:true, f:"OOONNONNNNNN", tag:"porta 9BOX"},
+  {n:"24", c:"y", lv:1, st:"", prox:"próxima no exp.", tag:"P série M1-23V", f:"NO_OO-NO-NNN"},
+  {n:"17", c:"y", lv:1, st:"", tag:"P série M1-23V", tag2:"verif. direção", f:"NO_OO-NO-NNN"},
+  {n:"33", c:"y", lv:1, st:"", tag:"P série M1-23V", tag2:"verif. direção", f:"NO_OO-NO-NNN"}
+];
+/* LINHA DO TEMPO. Cada etapa parte de outra ("base") e traz só o que muda; "ordem" = sequência da animação.
+   st: "andamento" | "dorme" | "aguardando" | "bloqueado" | "fim" | "" */
+const ETAPAS = [
+  {dia:"24/11", rot:"Realizado", titulo:"24/11 · fim do dia", nota:"realizado", mud:{}},
+  {dia:"26/11", rot:"Realizado", base:0, titulo:"26/11 · início do dia", nota:"realizado", semMv:true, mud:{
+    "70": {ordem:1, lv:7, st:"fim", p:false, defeitos:DEFEITOS_70, f:"OOOOOOOOOOOO"},
+    "84": {st:"andamento"},
+    "51": {tag:"ajuste porta"},
+    "63": {tag:"ajuste porta"},
+    "73": {ordem:3, lv:4, st:"andamento", f:"OOONNOOOOGNNN"},
+    "24": {ordem:4, lv:3, st:"andamento", prox:null, f:"NO_OO-NOGNNN"},
+    "17": {ordem:5, prox:"próxima no exp."},
+    "33": {ordem:6, prox:"depois da 17"},
+    "77": {st:"bloqueado", cadeado:true, txt:null, tag:"vedação porta"}
+  }},  {dia:"27/11", rot:"Início", base:1, titulo:"27/11 · início do dia", nota:"situação atual", semMv:true, mud:{
+    "84": {txt:"Correções em andamento", defeitos:DEFEITOS_84},
+    "73": {st:"andamento", txt:"Em retorno", f:"OOONNOOOONNNO"},
+    "24": {lv:4, st:"andamento", txt:"Em retorno", prox:null, f:"NO_OO-NOONNNO"},
+    "51": {st:"aguardando", tag:null, txt:"Ajustar porta", f:"OOONNNNOONNNN"},
+    "63": {st:"aguardando", tag:null, txt:"Ajustar porta", f:"OOONOOOOONNNN"},
+    "17": {lv:3, st:"andamento", prox:null, tag2:null, f:"NO_OO-NOGNNN"},
+    "74": {prox:"próxima no exp.", foco:null},
+    "33": {prox:"depois da 74"}
+  }},
+  {dia:"27/11", rot:"Fim do dia", base:2, titulo:"27/11 · fim do dia", nota:"meta", mud:{
+    "84": {ordem:1, lv:7, st:"fim", p:false, txt:null, defeitos:DEFEITOS_70, f:"OOOOOOOOOOOOO"},
+    "73": {ordem:2, lv:6, st:"andamento", txt:null, f:"OOONNOOOOOOGO"},
+    "24": {ordem:3, lv:5, st:"pronta", txt:null, f:"NO_OO-NOOO_NO"},
+    "17": {ordem:4, lv:4.5, st:"pronta", f:"NO_OO-NOO_NNO"},
+    "74": {ordem:5, lv:3, st:"dorme", prox:null, txt:"Dorme no fim de semana", f:"OOOOOONOGNNN"},
+    "72": {ordem:6, prox:"candidata exp. · ou 33"},
+    "33": {ordem:6, prox:"candidata exp. · ou 72"}
+  }}
+];
+const NIVEIS = {
+  7:{nm:"Em finalização", subs:[], h:.5},
+  6:{nm:"Correção inspeção final", subs:[], h:1.05},
+  5:{nm:"Pronta p/ inspeção final", subs:[], vazio:"vazio · inspeção 1 por vez, ~½ dia", h:.5},
+  4.5:{nm:"Pronto p/ teste hídrico", subs:[], h:.5},
+  4:{nm:"Retorno", subs:["Ajuste porta"], h:1.05},
+  3:{nm:"Retrabalho experimental", subs:[], cap:1, h:1.15},
+  2:{nm:"Retrabalho condicional", subs:["Farol","Inversão rodado","Defletor","Pintura"], h:3.7},
+  1:{nm:"Pátio", subs:["Roll test","Keeper","Correções Keeper"], h:2}
+};
+/* nome e nível de cada coluna da planilha (C→N) */
+const COLS = [["Roll test",1],["Keeper",1],["Corr. Keeper",1],["Farol",2],["Rodado",2],["Defletor",2],["Pintura",2],["Rolete capô",3],["Eng. exp",3],["Validação hídrico",4.5],["Inspeção final",5],["Correção IF",6],["Ajuste porta",4]];
+/* ===================================================================================== */
+
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const COR = {r:["var(--red)","var(--redD)"], y:["var(--yel)","var(--yelD)"]};
+const CLS = {O:"O", N:"N", G:"G", "-":"X", _:""};
+
+const tractorSVG = c => {
+  const [m, d] = COR[c];
+  return `<svg viewBox="0 0 120 86" aria-hidden="true">
+    <ellipse cx="62" cy="82" rx="54" ry="4" fill="#00000040"/>
+    <rect x="88" y="16" width="5" height="20" rx="1.5" fill="#2a2d31"/>
+    <path d="M44 34H104Q111 34 111 41V58H44Z" fill="${m}"/>
+    <rect x="106" y="40" width="5" height="15" fill="${d}"/>
+    <path d="M46 47H108" stroke="${d}" stroke-width="2.5"/>
+    <path d="M20 12H56L59 46H17Z" fill="${m}"/>
+    <rect x="14" y="6" width="48" height="7" rx="2" fill="${d}"/>
+    <path d="M26 17H51L53 38H24Z" fill="#cdeaf5" opacity=".9"/>
+    <path d="M10 56A27 27 0 0 1 64 56Z" fill="${d}"/>
+    <circle cx="37" cy="60" r="23" fill="#1c1f23"/>
+    <circle cx="37" cy="60" r="11" fill="${m}"/><circle cx="37" cy="60" r="4" fill="#2a2d31"/>
+    <circle cx="97" cy="68" r="14" fill="#1c1f23"/>
+    <circle cx="97" cy="68" r="6.5" fill="${m}"/><circle cx="97" cy="68" r="2.5" fill="#2a2d31"/>
+  </svg>`;
+};
+
+const LOCK = `<svg viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="#fff"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6" stroke="#fff" stroke-width="1.6" fill="none"/></svg>`;
+
+const ler = t => {
+  const f = t.f || "";
+  const emCurso = COLS.filter((c, i) => f[i] === "G").map(c => c[0]);
+  const nok = COLS.map((c, i) => ({n: c[0], lv: c[1], v: f[i]})).filter(c => c.v === "N" && c.lv <= t.lv);
+  const espera = t.st === "aguardando" ? (nok.find(c => c.lv === t.lv) || null) : null;
+  return {emCurso, espera: espera && espera.n, falta: nok.filter(c => c !== espera).map(c => c.n)};
+};
+
+const linhaStatus = (t, r) => {
+  if (t.st === "bloqueado") return `<span class="st blk">Bloqueado${t.tag ? " · " + esc(t.tag) : ""}</span>`;
+  if (t.st === "fim") return `<span class="st ok">Em finalização${t.defeitos ? ` · <button type="button" class="defbtn">${t.defeitos.length} defeitos</button>` : ""}</span>`;
+  if (t.st === "pronta") return `<span class="st ok">✓ ${esc(NIVEIS[t.lv].nm)}</span>`;
+  if (t.st === "candidata") return `<span class="st cand">Sobe quem fechar porta + hídrico</span>`;
+  if (t.st === "andamento") return `<span class="st go">${esc(t.txt || r.emCurso.join(", ") || "Em andamento")}</span>`;
+  if (t.st === "dorme") return `<span class="st sleep">${t.txt ? esc(t.txt) : `Dorme em ${esc(r.emCurso.join(", ") || "posto")}`}</span>`;
+  if (t.st === "aguardando") return t.txt ? `<span class="st wait">${esc(t.txt)}</span>` : `<span class="st wait">Aguardando ${esc((r.espera || "vaga").replace("Validação hídrico", "hídrico").toLowerCase())}</span>`;
+  return "";
+};
+
+const card = t => {
+  const r = ler(t);
+  const b = [];
+  if (t.mv && t.st !== "fim") b.push(`<span class="badge mv">${t.mv < t.lv ? "↑" : "↓"} de N${t.mv}</span>`);
+  if (t.prox) b.push(`<span class="badge nx">${esc(t.prox)}</span>`);
+  if (t.foco) b.push(`<span class="badge">${esc(t.foco)}</span>`);
+  if (t.doa) b.push('<span class="badge dn">doadora</span>');
+  if (t.tag && t.st !== "bloqueado") b.push(`<span class="badge ${t.c === "y" ? "y" : ""}">${esc(t.tag)}</span>`);
+  if (t.tag2) b.push(`<span class="badge">${esc(t.tag2)}</span>`);
+  const defb = t.defeitos && t.st !== "fim" ? `<span class="st"><button type="button" class="defbtn">${t.defeitos.length} defeitos</button></span>` : "";
+  const chips = t.st === "fim" ? "" : r.falta.length
+    ? `<div class="chips">${r.falta.map(n => `<span class="ch">${esc(n)}</span>`).join("")}</div>`
+    : "";
+  return `<div class="t ${esc(t.st || "")} ${t.p ? "pri" : ""}" data-id="${esc(t.n)}">
+    ${tractorSVG(t.c)}
+    <div class="tx">
+      <div class="hd"><b>${esc(t.n)}</b>${b.join("")}</div>
+      ${linhaStatus(t, r)}
+      ${defb}
+      ${chips}
+    </div>
+    ${t.p ? '<span class="bang" title="Prioridade">!</span>' : ""}
+    ${t.st === "bloqueado" || t.cadeado ? `<span class="lock">${LOCK}</span>` : ""}
+  </div>`;
+};
+
+const peso = t => (t.st === "fim" ? -1 : t.p ? 0 : t.st === "candidata" ? 1 : t.prox ? 1 : t.foco ? 2 : t.doa ? 7 : t.st === "andamento" || t.st === "dorme" ? 3 : t.st === "" ? 4 : t.st === "aguardando" ? 5 : 6);
+
+const dados = k => {
+  if (k === 0) return TRATORES.map(t => Object.assign({}, t, {mv: null}));
+  const prev = dados(ETAPAS[k].base), mud = ETAPAS[k].mud, semMv = ETAPAS[k].semMv;
+  return prev.map(t => {
+    const o = Object.assign({}, t, {mv: null}), m = mud[t.n];
+    if (!m) return o;
+    Object.assign(o, m);
+    if (m.lv && m.lv !== t.lv && !semMv) o.mv = t.lv;
+    return o;
+  });
+};
+
+/* contorno do iceberg: largura (% da coluna) em cada fronteira, do topo do nível 6 à base do nível 1 */
+const W = [46, 60, 70, 80, 88, 97, 99, 88];
+let seed;
+const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const poly = i => {
+  const L = [], R = [];
+  for (let k = 0; k <= 4; k++) {
+    const w = W[i] + (W[i + 1] - W[i]) * k / 4;
+    const j1 = (k === 0 || k === 4) ? 0 : (rnd() - .5) * 5;
+    const j2 = (k === 0 || k === 4) ? 0 : (rnd() - .5) * 5;
+    L.push(`${(50 - w / 2 + j1).toFixed(1)}% ${k * 25}%`);
+    R.push(`${(50 + w / 2 + j2).toFixed(1)}% ${k * 25}%`);
+  }
+  return `polygon(${R.join(",")},${L.reverse().join(",")})`;
+};
+
+const ordem = [7, 6, 5, 4.5, 4, 3, 2, 1];
+const stage = document.getElementById("stage");
+const tv = document.querySelector(".tv");
+stage.style.gridTemplateRows = ordem.map(lv => `${NIVEIS[lv].h}fr`).join(" ");
+const WAVE = `<svg class="wl" viewBox="0 0 400 14" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 7 Q10 2 20 7 T40 7 T60 7 T80 7 T100 7 T120 7 T140 7 T160 7 T180 7 T200 7 T220 7 T240 7 T260 7 T280 7 T300 7 T320 7 T340 7 T360 7 T380 7 T400 7" fill="none" stroke="#bfe9f7" stroke-width="2" vector-effect="non-scaling-stroke" opacity=".8"/></svg>`;
+
+const setWL = () => { const rows = stage.querySelectorAll(".row"); if (rows.length < 3) return;
+  tv.style.setProperty("--wl", (rows[3].offsetTop / stage.clientHeight * 100).toFixed(2) + "%"); };
+
+let modo = 2;
+/* abre em "hoje"; botão de cima: hoje → próximo passo → volta para hoje; 24/11 e plano B pela linha do tempo */
+const proxima = k => k === 2 ? 3 : 2;
+const render = () => {
+  seed = 11;
+  const lista = dados(modo);
+  stage.innerHTML = ordem.map((lv, i) => {
+    const N = NIVEIS[lv];
+    const aqui = lista.filter(t => t.lv === lv).sort((a, b) => peso(a) - peso(b));
+    const ocup = aqui.filter(t => t.st === "andamento" || t.st === "dorme").length;
+    const tag = N.cap
+      ? `<span class="tag ${ocup >= N.cap ? "cap" : ""}">1 por vez · ${ocup}/${N.cap}</span>`
+      : "";
+    return `<section data-lv="${lv}" class="row dense ${lv === 7 ? "sky" : lv >= 5 ? "up" : "dn"}">
+      <div class="lab">
+        <span class="lv">Nível ${lv}</span>
+        <span class="nm">${esc(N.nm)}</span>
+        ${N.subs.length ? `<span class="subs">${N.subs.map(esc).join(" · ")}</span>` : ""}
+        ${tag}
+      </div>
+      <div class="slot">
+        ${lv === 7 ? "" : `<div class="ice" style="clip-path:${poly(i - 1)}"></div>`}
+        <div class="trs">${aqui.length ? aqui.map((t, j) => (j && t.st === "candidata" && aqui[j - 1].st === "candidata" ? '<span class="ou">OU</span>' : "") + card(t)).join("") : `<span class="empty">${esc(N.vazio || "sem tratores")}</span>`}</div>
+      </div>
+    </section>`;
+  }).join("") + WAVE;
+  setWL();
+  const nP = lista.filter(t => t.p).length, nB = lista.filter(t => t.st === "bloqueado").length;
+  const nR = lista.filter(t => t.c === "r").length, nY = lista.filter(t => t.c === "y").length;
+  const k = [["", lista.length, "tratores"], ["r", nR, "Massey"], ["y", nY, "Valtra"], ["p", nP, "prioridades"], ["b", nB, "bloqueado"]];
+  document.getElementById("kpis").innerHTML = k.map(([c, v, l]) => `<div class="kpi ${c}"><b>${v}</b><span>${l}</span></div>`).join("");
+  const E = ETAPAS[modo];
+  const nMov = Object.values(E.mud).filter(m => m.lv).length;
+  document.getElementById("mode").innerHTML = `<b>${esc(E.titulo)}</b> · ${E.nota ? esc(E.nota) : `${nMov} movimentos`}`;
+  const go = document.getElementById("go");
+  const prox = proxima(modo);
+  go.textContent = modo === 3 ? "↺ Voltar ao início do dia" : prox === 3 ? "▶ Ver fim do dia 27/11" : "▶ Ver 27/11";
+  go.classList.toggle("back", modo === 3);
+  document.querySelector(".tv").classList.toggle("planoB", !!E.plano);
+  document.querySelectorAll(".tl button").forEach(bt => {
+    bt.classList.toggle("on", +bt.dataset.k === modo);
+    bt.setAttribute("aria-pressed", +bt.dataset.k === modo);
+  });
+};
+const roWL = new ResizeObserver(setWL); roWL.observe(stage);
+
+const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ocupado = false;
+const trocar = alvo => {
+  if (ocupado || alvo === modo) return;
+  const antes = {};
+  stage.querySelectorAll(".t").forEach(el => { antes[el.dataset.id] = el.getBoundingClientRect(); });
+  const frente = ETAPAS[alvo].base === modo;
+  modo = alvo;
+  render();
+  if (calmo) return;
+  ocupado = true;
+  const go = document.getElementById("go"); go.disabled = true;
+  const passo = 1100;
+  let fim = 0;
+  stage.querySelectorAll(".t").forEach(el => {
+    const a = antes[el.dataset.id]; if (!a) return;
+    const d = el.getBoundingClientRect();
+    const dx = a.left - d.left, dy = a.top - d.top;
+    if (Math.abs(dx) + Math.abs(dy) < 2) return;
+    const m = frente ? ETAPAS[alvo].mud[el.dataset.id] : null;
+    const principal = m && m.lv;
+    const delay = principal ? ((m.ordem || 1) - 1) * passo : 0;
+    const dur = principal ? 1300 : 700;
+    fim = Math.max(fim, delay + dur);
+    el.classList.add("fly");
+    const anim = el.animate([
+      {transform: `translate(${dx}px,${dy}px)`},
+      {transform: `translate(${dx * .5}px,${dy * .5}px) scale(${principal ? 1.12 : 1})`, offset: .5},
+      {transform: "none"}
+    ], {duration: dur, delay, easing: "cubic-bezier(.45,0,.2,1)", fill: "backwards"});
+    anim.onfinish = () => el.classList.remove("fly");
+  });
+  if (frente) stage.querySelectorAll(".ou").forEach(el => el.animate([{opacity: 0, transform: "scale(.3)"}, {opacity: 1, transform: "none"}], {duration: 450, delay: 2 * passo, fill: "backwards"}));
+  if (frente) { const nm = Object.values(ETAPAS[alvo].mud).filter(m => m.lv).length;
+    stage.querySelectorAll(".badge.nx").forEach(el => el.animate([{opacity: 0, transform: "scale(.6)"}, {opacity: 1, transform: "none"}], {duration: 500, delay: nm * passo, fill: "backwards"})); }
+  setTimeout(() => { ocupado = false; go.disabled = false; }, fim + 50);
+};
+
+document.getElementById("go").addEventListener("click", () => trocar(proxima(modo)));
+document.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); const pr = proxima(modo); if (pr) trocar(pr); }
+  if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); if (modo > 0) trocar(ETAPAS[modo].base); }
+});
+document.getElementById("tl").innerHTML = ETAPAS.map((e, k) =>
+  `${k && !e.plano ? '<span class="tlsep">›</span>' : ""}<button type="button" data-k="${k}" class="${e.plano ? "pb" : ""}"><b>${esc(e.dia)}</b><span>${esc(e.rot)}</span></button>`).join("");
+document.getElementById("tl").addEventListener("click", e => { const bt = e.target.closest("button"); if (bt) trocar(+bt.dataset.k); });
+document.getElementById("tlBtn").addEventListener("click", e => {
+  const tl = document.getElementById("tl"), abrir = tl.hidden;
+  tl.hidden = !abrir; e.currentTarget.setAttribute("aria-expanded", abrir);
+  e.currentTarget.textContent = abrir ? "Linha do tempo ▾" : "Linha do tempo ▸";
+});
+const pop = document.getElementById("pop");
+const fecharPop = () => { pop.hidden = true; };
+const listaDef = t => (t.defeitos || []).map((d, i) => typeof d === "string" ? {n: i + 1, t: d} : d).sort((a, b) => a.n - b.n);
+stage.addEventListener("click", e => {
+  const c = e.target.closest(".t"); if (!c) return;
+  const t = dados(modo).find(x => x.n === c.dataset.id); if (!t) return;
+  const L = listaDef(t), nx = L.filter(d => d.extra).length;
+  let tit = `Máquina ${esc(t.n)}`, sub = `${esc(NIVEIS[t.lv].nm)} · nível ${t.lv}`;
+  if (L.length && t.st === "fim") { tit += ` · ${L.length} defeitos sem solução`; sub = "Pendentes na finalização"; }
+  else if (L.length) { tit += ` · ${L.length} defeitos em aberto`; sub = nx ? `Numeração igual à da 70 · em laranja, os ${nx} a mais que os 14 da 70` : sub; }
+  document.getElementById("popT").innerHTML = `${tit}<small>${sub}</small>`;
+  document.getElementById("popCard").innerHTML = card(t);
+  document.getElementById("popL").innerHTML = L.length
+    ? L.map(d => `<li data-n="${d.n}" class="${d.extra ? "extra" : ""}">${esc(d.t)}</li>`).join("")
+    : '<li class="lev">Defeitos em levantamento - M.Jeronimo</li>';
+  pop.hidden = false; document.getElementById("popX").focus();
+});
+document.getElementById("popX").addEventListener("click", fecharPop);
+pop.addEventListener("click", e => { if (e.target === pop) fecharPop(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) { e.stopImmediatePropagation(); fecharPop(); } }, true);
+document.getElementById("upd").textContent = `Última atualização: ${ULTIMA_ATUALIZACAO}`;
+render();
+
+/* bonecos arrastáveis: posição guardada em % do quadro, ficam onde forem soltos */
+const tvBox = document.querySelector(".tv");
+const bonecos = [["bon-verde", 2.4], ["bon-vermelho", 5.6], ["bon-auditor", -5.8], ["bon-eng", -2.6]];
+const posicionarInicio = () => {
+  const r = tvBox.getBoundingClientRect(), u = r.height / 100;
+  bonecos.forEach(([id, x]) => {
+    const el = document.getElementById(id);
+    if (el.dataset.movido) return;
+    el.style.left = ((x < 0 ? r.width + x * u : x * u) / r.width * 100) + "%";
+    el.style.top = ((r.height - 5.6 * u) / r.height * 100) + "%";
+  });
+};
+bonecos.forEach(([id]) => {
+  const el = document.getElementById(id);
+  let dx = 0, dy = 0;
+  el.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    const b = el.getBoundingClientRect();
+    dx = e.clientX - b.left; dy = e.clientY - b.top;
+    el.setPointerCapture(e.pointerId);
+    el.classList.add("arrastando");
+    bonecos.forEach(([o]) => { document.getElementById(o).style.zIndex = 30; }); el.style.zIndex = 31;
+  });
+  el.addEventListener("pointermove", e => {
+    if (!el.hasPointerCapture(e.pointerId)) return;
+    const r = tvBox.getBoundingClientRect();
+    const x = Math.min(Math.max(e.clientX - dx - r.left, 0), r.width - el.offsetWidth);
+    const y = Math.min(Math.max(e.clientY - dy - r.top, 0), r.height - el.offsetHeight);
+    el.style.left = (x / r.width * 100) + "%";
+    el.style.top = (y / r.height * 100) + "%";
+    el.dataset.movido = "1";
+  });
+  const soltar = e => { if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); el.classList.remove("arrastando"); };
+  el.addEventListener("pointerup", soltar);
+  el.addEventListener("pointercancel", soltar);
+});
+const roBon = new ResizeObserver(posicionarInicio); roBon.observe(tvBox);
+}
+</script>
+</body>
+</html>
